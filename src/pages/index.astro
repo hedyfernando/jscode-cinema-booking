@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CardStudio, { Studio } from '../components/CardStudio.tsx';
+
+// Contoh data mock, nanti bisa diganti API
+const studios: Studio[] = [
+  { id: 1, name: "Studio A", total_seats: 20, created_at: "2025-11-19T00:00:00Z" },
+  { id: 2, name: "Studio B", total_seats: 20, created_at: "2025-11-19T00:00:00Z" },
+  { id: 3, name: "Studio C", total_seats: 20, created_at: "2025-11-19T00:00:00Z" },
+  { id: 4, name: "Studio D", total_seats: 20, created_at: "2025-11-19T00:00:00Z" },
+  { id: 5, name: "Studio E", total_seats: 20, created_at: "2025-11-19T00:00:00Z" }
+];
+---
+
+<Layout>
+  <section class="p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {studios.map(studio => (
+      <CardStudio key={studio.id} studio={studio} client:load />
+    ))}
+  </section>
+</Layout>
