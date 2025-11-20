@@ -1,18 +1,24 @@
 import type { LoginRequest, LoginRegisterResponse } from "../../types";
 
+const apiUrl = import.meta.env.PUBLIC_API_URL;
+
 export async function loginUser(
   data: LoginRequest
 ): Promise<LoginRegisterResponse> {
-  const res = await fetch(`${import.meta.env.PUBLIC_API_URL}/auth/login`, {
+  const res = await fetch(`${apiUrl}/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
 
   if (!res.ok) {
-    throw new Error("Login failed");
+    let message = "Login failed";
+    try {
+      const err = await res.json();
+      message = err.message || message;
+    } catch {}
+    throw new Error(message);
   }
 
-  const result: LoginRegisterResponse = await res.json();
-  return result;
+  return await res.json();
 }

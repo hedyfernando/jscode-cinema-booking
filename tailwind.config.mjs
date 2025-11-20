@@ -4,8 +4,10 @@ export default {
     extend: {
       colors: {
         primary: "#f49422", //orange
+        primarydark: "#ed8911",
         secondary: "#ed3f3a", //red
-        blackustom: "#24252a", //black
+        blackCustom: "#24252a", //black
+        background: "#e9f6f7",
       },
     },
   },

@@ -41,7 +41,7 @@ export interface MyBookingsResponse {
   user_email: string;
   studio_id: number;
   seat_ids: number[];
-  qr_code: string; // base64 QR code
+  qr_code: string;
   booking_type: "online" | "offline";
   status: "active" | "cancelled";
   created_at: string;

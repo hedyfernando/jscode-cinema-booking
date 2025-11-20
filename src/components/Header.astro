@@ -3,6 +3,14 @@ import LebahLogo from "../assets/image/png/lebah-ganteng-logo.png"
 import Dropdown from "./dropdownHeader"
 ---
 <header class="bg-neutral-50 text-white px-10 py-2 flex justify-between w-full items-center">
-    <img src={LebahLogo.src} alt="lebah-ganteng" height="100" width="100" class="rounded-full">
+    <a href="/" class="flex items-center">
+        <img
+        src={LebahLogo.src}
+        alt="lebah-ganteng"
+        height="100"
+        width="100"
+        class="rounded-full cursor-pointer"
+        />
+  </a>
     <Dropdown client:load/>
 </header>

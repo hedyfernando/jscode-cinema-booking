@@ -4,12 +4,18 @@ import type {
   OnlinebookResponse,
 } from "../../types";
 
+const apiUrl = import.meta.env.PUBLIC_API_URL;
+
 export async function onlineBook(
   data: OnlinebookRequest
 ): Promise<OnlinebookResponse> {
-  const res = await fetch("/api/booking/online", {
+  const token = localStorage.getItem("token");
+  const res = await fetch(`${apiUrl}/booking/online`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
     body: JSON.stringify(data),
   });
 
@@ -24,9 +30,12 @@ export async function onlineBook(
 export async function offlineBook(
   data: OfflinebookRequest
 ): Promise<OnlinebookResponse> {
-  const res = await fetch("/api/booking/offline", {
+  const token = localStorage.getItem("token");
+  const res = await fetch(`${apiUrl}/booking/offline`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+    },
     body: JSON.stringify(data),
   });
 

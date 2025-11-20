@@ -1,10 +1,11 @@
 ---
+import Layout from "../../layouts/Layout.astro";
 import SeatSelection from "../../components/SeatSelection.tsx";
 
-// const { studioId } = Astro.params;
+export const prerender = false; 
+
+const { studioId } = Astro.params;
 ---
-<html lang="id">
-  <body style="margin:0; padding:0;">
-    <SeatSelection client:load />
-  </body>
-</html>
+<Layout>
+  <SeatSelection studioId={Number(studioId)} client:load />
+</Layout>

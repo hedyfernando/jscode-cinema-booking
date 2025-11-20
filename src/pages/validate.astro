@@ -1,0 +1,9 @@
+---
+import Layout from "../layouts/Layout.astro"
+import TicketValidator from "../components/validateTicket"
+---
+<Layout>
+  <div class="min-h-screen flex items-center justify-center overflow-none">
+    <TicketValidator client:load />
+  </div>
+</Layout>
